@@ -1,31 +1,66 @@
-# X9s (Actions ATJ2273S) recovery and customization
+# X9s handheld: fix the card, add a neon theme
 
-## Findings
+For the cheap "X9s" game and music handheld with an **Actions ATJ2273S** chip, a 480x272 screen and firmware **1.1.10.210728**
+(shown in Setting). The apps live on the SD card, so formatting or losing the card breaks the device. This brings them back,
+and adds a neon theme and menu.
 
-- The OS boots from the SPI flash chip on the board. The built-in apps (music, emulator, settings...)
-  are loaded from the SD card at `/mnt/card/apps/<name>/<name>.app`. Formatting the card deletes them.
-- `x7 handheld system files.rar` is for the right platform: its apps are MIPS binaries whose build paths
-  name `ATJ2273S/ch73168_nor_card` (some `ATJ2273B/ch73170_nor_card`), for a 480x272 screen.
-- `x1mp5b.img` and `x7-system.img` are NOT for this device. Both contain Allwinner boot code
-  (`eGON.BT0` at 0x2004). Do not use them.
-- The Photo app has "Set as startup", "Set as Shutdown" and "Set as Desktop" menu entries.
-  Not yet tested on the device.
+![Neon Music screen](themes/neon/preview/music-playing.png)
+![Neon icons](themes/neon/preview/apps-1.png)
 
-## Card test
+## Is this your problem?
 
-1. Back up anything on the 8GB card. Format it FAT32 with one MBR partition.
-2. Copy the CONTENTS of `sdcard/` to the card root, so that `apps` is at the top level (`X:\apps\...`).
-3. Put your own ROMs in `game/<system>/` and MP3s in `music/`.
-4. Eject safely, power the device off, insert the card, power on.
+- Music, games or Setting do nothing, or stay on "file opening..."
+- "Card format not support"
+- You formatted the card, and now the device has a menu but no apps
 
-`sdcard/` contains no games. `apps/game_launcher/` is empty for the same reason.
+Other handhelds look the same with a different chip inside. If the board does not say ATJ2273S, this will probably not work.
+It only changes the card, so putting your old card back undoes it.
 
-## Rules
+## Install
 
-- Do not write to the SPI flash before a full 16 MB backup has been read twice with matching hashes.
+1. **Back up your card.** Writing an image erases it.
+2. Download one image from [Releases](../../releases) and unzip it:
 
-## References
+   | File | What you get |
+   |---|---|
+   | `x9s-stock.zip` | the original apps and look |
+   | `x9s-neon.zip` | neon icons, neon Music screen, and the neon menu in place of Ebook |
 
-- https://github.com/insoerfly/atj2273sdk - SDK and notes for the MP5 X7 (ATJ2273S, board CH73168C_V6)
-- https://github.com/ilyakurdyukov/actions_flash - USB dumper for related Actions chips (ATJ2127/2157);
-  ATJ2273S support is unverified
+3. Write the `.img` to a card of 4 GB or more with [Rufus](https://rufus.ie). Check that you picked the right drive.
+4. Copy your own games to `game/<system>/` and your music to `music/`. No games are included.
+5. Eject the card, put it in the device and switch it on.
+
+The image makes a 3.6 GB card, whatever its real size. For a bigger one, make your own (needs Python):
+
+    python tools/make_card_image.py CARD_FOLDER x9s.img 7000
+
+`CARD_FOLDER` holds what should be on the card, and `7000` is the size in MB. It must fit the real card.
+
+### Already have a working card?
+
+Just copy files onto it, replacing the old ones: first `themes/neon/apps` into `apps`, then the contents of `card-update/apps`
+into `apps`. To undo, copy `sdcard/apps` back.
+
+## The neon menu
+
+Open it with the **Ebook** tile. It starts games and Music and comes back afterwards. The first time, it asks you to press each
+button so it can learn them. The main menu itself is in the device's internal chip and is not changed.
+
+## Good to know
+
+- Some arcade zips say "Invalid format". Another version of the same game may work.
+- The main menu, status bar, pop-ups and launch picture come from the internal chip, so a card cannot change them.
+- The neon card has been used on one X9s. These download images have the same apps, but have not been tried on a device yet.
+
+## In this repository
+
+| Path | Content |
+|---|---|
+| `sdcard/apps` | the original apps |
+| `themes/neon` | the theme and its pictures |
+| `card-update` | the neon menu and Music screen, ready to copy |
+| `menu` | source code of the menu |
+| `tools` | scripts for themes, card images and unpacking firmware programs |
+| [`docs/notes.md`](docs/notes.md) | how the device works, and how to build the menu |
+
+The original apps belong to their makers and are here only to repair devices that lost them.
