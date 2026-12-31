@@ -4,17 +4,32 @@ For the cheap "X9s" game and music handheld with an **Actions ATJ2273S** chip, a
 (shown in Setting). The apps live on the SD card, so formatting or losing the card breaks the device. This brings them back,
 and adds a neon theme and menu.
 
-![Neon Music screen](themes/neon/preview/music-playing.png)
-![Neon icons](themes/neon/preview/apps-1.png)
+| Neon menu | Neon Music screen |
+|---|---|
+| ![Neon menu on the device](docs/photos/neon-menu.jpg) | ![Neon Music screen on the device](docs/photos/neon-music.jpg) |
+
+## Is this your device?
+
+Many different handhelds are sold as "X9", "X9s" or "X9 Pro". This is for the unbranded one from China on
+[this product page](https://manuals.plus/ae/1005004241846765). Compare yours with these photos:
+
+| Original menu, with the card error | Inside |
+|---|---|
+| ![Original menu showing "Card format not support, Please format it again"](docs/photos/error-original-menu.jpg) | <img src="docs/photos/board-chips.jpg" alt="Green board with the ATJ2273S chip and an Elpida memory chip" width="330"> |
+
+- **Menu:** Main Menu, Arcade Game and Classics along the top, with coloured tiles (Theme, Pictures, Music, Recorder, Setting, Browser...)
+- **Main chip:** marked **ATJ2273S**, on a green board. This is the surest check. The memory chip next to it may be another brand.
+- **Firmware:** 1.1.10.210728, shown in Setting. Other versions have not been tried.
+
+If your main chip is different, do not use these files.
 
 ## Is this your problem?
 
 - Music, games or Setting do nothing, or stay on "file opening..."
-- "Card format not support"
+- "Card format not support, Please format it again"
 - You formatted the card, and now the device has a menu but no apps
 
-Other handhelds look the same with a different chip inside. If the board does not say ATJ2273S, this will probably not work.
-It only changes the card, so putting your old card back undoes it.
+This only changes the card, so putting your old card back undoes it.
 
 ## Install
 
@@ -60,6 +75,7 @@ button so it can learn them. The main menu itself is in the device's internal ch
 | `themes/neon` | the theme and its pictures |
 | `card-update` | the neon menu and Music screen, ready to copy |
 | `menu` | source code of the menu |
+| `docs/photos` | photos of the device |
 | `tools` | scripts for themes, card images and unpacking firmware programs |
 | [`docs/notes.md`](docs/notes.md) | how the device works, and how to build the menu |
 
