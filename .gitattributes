@@ -1,0 +1,2 @@
+# The build script runs in Linux
+*.sh text eol=lf
